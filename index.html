@@ -1,39 +1,592 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="pt-BR">
-
 <head>
-
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
 <title>Suspiro — conexões reais</title>
 
-<link rel="stylesheet" href="assets/css/base.css">
-
-<link rel="stylesheet" href="assets/css/landing.css">
-
-<link rel="stylesheet" href="assets/css/app.css?v=20260816b">
-
 <style>
+:root{
+--bg:#f7f2fa;
+--card:#fff;
+--ink:#35263f;
+--muted:#766980;
+--accent:#8b5aa8;
+--accent2:#e9d9f2;
+--line:#e7ddeb
+}
 
-.view { display: none; }
+*{box-sizing:border-box}
 
-.view.active { display: block; }
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:Arial,sans-serif;
+line-height:1.6
+}
 
-#home-view.active { display: block; }
+button,input{font:inherit}
+a{color:var(--accent);text-decoration:none}
 
+.wrap{
+max-width:1100px;
+margin:auto;
+padding:24px
+}
+
+nav.top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+padding:16px 0
+}
+
+.logo{
+font-family:Georgia,serif;
+font-size:32px;
+color:var(--accent);
+font-style:italic
+}
+
+button,.btn{
+border:0;
+border-radius:12px;
+padding:12px 18px;
+background:var(--accent);
+color:white;
+cursor:pointer;
+font-weight:bold
+}
+
+.outline{
+background:white;
+border:1px solid var(--accent);
+color:var(--accent)
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:22px;
+padding:24px;
+box-shadow:0 8px 30px #39234a0c
+}
+
+.hero{
+display:grid;
+grid-template-columns:1.2fr 1fr;
+gap:24px;
+align-items:center
+}
+
+.hero-art{
+min-height:270px;
+border-radius:20px;
+background:linear-gradient(135deg,#d8bde9,#f7e5ed);
+display:grid;
+place-items:center;
+font-size:100px
+}
+
+h1{
+font-size:clamp(32px,5vw,54px);
+line-height:1.1
+}
+
+h2{margin-top:0}
+.muted{color:var(--muted)}
+
+.features,.popular{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:16px;
+margin-top:22px
+}
+
+.feature,.item{
+border:1px solid var(--line);
+border-radius:16px;
+padding:18px;
+background:#fff
+}
+
+.screen{display:none}
+.screen.active{display:block}
+
+form{
+max-width:520px;
+margin:20px auto
+}
+
+.group{margin:14px 0}
+
+.group label{
+display:block;
+font-weight:bold;
+margin-bottom:6px
+}
+
+.field{
+width:100%;
+padding:12px;
+border:1px solid var(--line);
+border-radius:10px;
+background:white
+}
+
+.avatar-grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:8px;
+margin-top:10px
+}
+
+.avatar-grid button{
+background:#f4eafa;
+color:var(--ink);
+padding:8px;
+font-size:12px
+}
+
+.avatar-grid button.selected{
+outline:3px solid var(--accent)
+}
+
+.error{color:#b33}
+
+.category-strip{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:16px 0
+}
+
+.pill{
+background:#f2e8f7;
+color:var(--ink);
+border-radius:999px;
+padding:8px 14px;
+border:1px solid var(--line);
+cursor:pointer
+}
+
+.pill.active{
+background:var(--accent);
+color:white
+}
+
+.search{
+width:100%;
+padding:14px;
+border:1px solid var(--line);
+border-radius:14px
+}
+
+.popular .item{
+cursor:pointer;
+text-align:center
+}
+
+.item .symbol{font-size:36px}
+
+footer{
+margin-top:32px;
+padding:20px 0;
+border-top:1px solid var(--line);
+color:var(--muted)
+}
+
+@media(max-width:750px){
+.hero{grid-template-columns:1fr}
+.wrap{padding:14px}
+.hero-art{min-height:200px}
+.avatar-grid{grid-template-columns:repeat(5,1fr)}
+}
 </style>
-
 </head>
 
-<body class="landing-body app-body">
+<body>
 
-<!-- NAVEGAÇÃO PRINCIPAL -->
+<div class="wrap">
 
-<nav class="suspiro-navigation">
+<nav class="top">
+<div class="logo">Suspiro✦</div>
 
-  <a href="#inicio" data-view="home">Início</a>
+<div>
+<button class="outline" onclick="show('home')">Início</button>
+<button class="outline" onclick="show('auth')">Entrar</button>
+<button class="outline" onclick="show('explore')">Explorar</button>
+</div>
+</nav>
 
-  <a href="#comunidade" data-view="feed">Comunidade</a>
+<!-- INÍCIO -->
+<section id="home" class="screen active">
+
+<div class="card hero">
+
+<div>
+<p class="muted">cultura, afeto e comunidade</p>
+
+<h1>A rede social feita para quem ama cultura e conexões reais.</h1>
+
+<p>
+Compartilhe o que você ouve, lê, joga, assiste e sente.
+Descubra pessoas com gostos parecidos em um ambiente
+mais leve e humano.
+</p>
+
+<button onclick="show('auth')">Criar conta</button>
+
+<button class="outline" onclick="show('auth','login')">
+Entrar
+</button>
+</div>
+
+<div class="hero-art" aria-label="Ilustração decorativa">
+♫ ☁ ♡
+</div>
+
+</div>
+
+<section style="margin-top:28px">
+
+<h2>O Suspiro começa pelo que você gosta.</h2>
+
+<p>Uma comunidade para compartilhar cultura e criar conexões.</p>
+
+<div class="features">
+
+<div class="feature">
+<h3>01 · Perfil cultural</h3>
+<p>Favoritos, bio e publicações.</p>
+</div>
+
+<div class="feature">
+<h3>02 · Feed e dumps</h3>
+<p>Pensamentos, fotos, vídeos, reações e comentários.</p>
+</div>
+
+<div class="feature">
+<h3>03 · Explorar e conectar</h3>
+<p>Busca por pessoas e assuntos, com interesses em comum.</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+Suspiro · Conexões reais. Cultura que inspira.
+</footer>
+
+</section>
+
+<!-- CADASTRO E LOGIN -->
+<section id="auth" class="screen">
+
+<div class="card">
+
+<button class="outline" onclick="show('home')">
+← Voltar
+</button>
+
+<form id="register-form">
+
+<h2>Criar conta</h2>
+
+<div class="group">
+<label>Nome</label>
+<input class="field" name="name" placeholder="Seu nome" required maxlength="50">
+</div>
+
+<div class="group">
+<label>Nome de usuário</label>
+<input class="field" name="username" placeholder="ex.: vitoria" required pattern="[A-Za-z0-9._]{3,30}" maxlength="30" title="Use 3 a 30 caracteres: letras, números, ponto ou underline.">
+</div>
+
+<div class="group">
+<label>Email</label>
+<input class="field" name="email" type="email" placeholder="voce@email.com" required>
+</div>
+
+<div class="group">
+<label>Senha</label>
+<input class="field" name="password" type="password" placeholder="mínimo 6 caracteres" required minlength="6">
+</div>
+
+<div class="group">
+<label>Confirmar senha</label>
+<input class="field" name="confirm" type="password" placeholder="repita a senha" required minlength="6">
+</div>
+
+<div class="group">
+
+<label>Avatar</label>
+
+<p class="muted">
+Escolha uma imagem pronta.
+</p>
+
+<div class="avatar-grid">
+
+<button type="button" class="selected" data-avatar="guitar.webp">🎸</button>
+<button type="button" data-avatar="headphones.webp">🎧</button>
+<button type="button" data-avatar="controller.webp">🎮</button>
+<button type="button" data-avatar="black-cat.webp">🐈‍⬛</button>
+<button type="button" data-avatar="fox.webp">🦊</button>
+<button type="button" data-avatar="robot.webp">🤖</button>
+<button type="button" data-avatar="panda.webp">🐼</button>
+<button type="button" data-avatar="skull.webp">💀</button>
+<button type="button" data-avatar="spray.webp">🎨</button>
+<button type="button" data-avatar="music-bolt.webp">♫</button>
+
+</div>
+
+<input type="hidden" name="presetAvatar" value="assets/img/avatars/guitar.webp">
+
+</div>
+
+<p class="error" id="register-error"></p>
+
+<button type="submit">Criar conta</button>
+
+<p>
+Já tem uma conta?
+<a href="#" onclick="show('auth','login');return false">Entrar</a>
+</p>
+
+</form>
+
+<form id="login-form" hidden>
+
+<h2>Entrar</h2>
+
+<div class="group">
+<label>Email</label>
+<input class="field" name="identity" type="email" placeholder="voce@email.com" required autocomplete="email">
+</div>
+
+<div class="group">
+<label>Senha</label>
+<input class="field" name="password" type="password" placeholder="Senha" required autocomplete="current-password">
+</div>
+
+<p class="error" id="login-error"></p>
+
+<button type="submit">Entrar</button>
+
+<p>
+<a href="forgot-password.html">Esqueci minha senha</a>
+</p>
+
+<p>
+Não tem conta?
+<a href="#" onclick="show('auth','register');return false">
+Criar conta
+</a>
+</p>
+
+</form>
+
+<p class="muted">
+Cadastro e login originalmente previstos para Supabase Auth.
+</p>
+
+</div>
+
+</section>
+
+<!-- EXPLORAR -->
+<section id="explore" class="screen">
+
+<div class="card">
+
+<h1>Explorar e pesquisar</h1>
+
+<p>Encontre pessoas, conteúdos e assuntos.</p>
+
+<input
+class="search"
+id="search"
+placeholder="Pesquisar pessoas, livros, filmes, músicas, jogos..."
+>
+
+<div class="category-strip" id="categories">
+
+<button class="pill active" data-category="all">Todos</button>
+<button class="pill" data-category="livros">Livros</button>
+<button class="pill" data-category="filmes">Filmes</button>
+<button class="pill" data-category="música">Músicas</button>
+<button class="pill" data-category="jogos">Jogos</button>
+<button class="pill" data-category="pensamentos">Pensamentos</button>
+
+</div>
+
+<h3>Pessoas</h3>
+
+<div id="people-row" class="features">
+<div class="feature muted">
+Os perfis de pessoas seriam carregados pela integração.
+</div>
+</div>
+
+<h3>Assuntos em alta</h3>
+
+<div class="category-strip">
+<span class="pill"># livros</span>
+<span class="pill"># filmes</span>
+<span class="pill"># música</span>
+<span class="pill"># jogos</span>
+<span class="pill"># pensamentos</span>
+</div>
+
+<h3>Populares</h3>
+
+<div class="popular" id="popular">
+
+<div class="item" data-category="livros" data-label="É Assim que Acaba livro romance">
+<div class="symbol">📚</div>
+<span>Livro</span>
+</div>
+
+<div class="item" data-category="filmes" data-label="Duna filme ficção">
+<div class="symbol">🎬</div>
+<span>Filme</span>
+</div>
+
+<div class="item" data-category="música" data-label="Matilda música álbum">
+<div class="symbol">🎵</div>
+<span>Álbum</span>
+</div>
+
+<div class="item" data-category="jogos" data-label="The Last of Us jogo">
+<div class="symbol">🎮</div>
+<span>Jogo</span>
+</div>
+
+<div class="item" data-category="pensamentos" data-label="cidade pensamentos fotografia">
+<div class="symbol">🌃</div>
+<span>Pensamentos</span>
+</div>
+
+</div>
+
+<p id="empty" hidden>Nenhum resultado encontrado.</p>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+function show(id,mode){
+
+document.querySelectorAll('.screen').forEach(s=>{
+s.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+if(id==='auth'){
+
+document.getElementById('register-form').hidden=(mode==='login');
+
+document.getElementById('login-form').hidden=(mode!=='login');
+
+}
+
+window.scrollTo({top:0,behavior:'smooth'});
+
+}
+
+document.querySelectorAll('.avatar-grid button').forEach(b=>{
+
+b.addEventListener('click',()=>{
+
+document.querySelectorAll('.avatar-grid button').forEach(x=>{
+x.classList.remove('selected');
+});
+
+b.classList.add('selected');
+
+document.querySelector('[name="presetAvatar"]').value=
+'assets/img/avatars/'+b.dataset.avatar;
+
+});
+
+});
+
+const search=document.getElementById('search');
+
+const catButtons=document.querySelectorAll('#categories [data-category]');
+
+const items=document.querySelectorAll('#popular .item');
+
+let category='all';
+
+function filter(){
+
+let term=search.value.toLowerCase();
+
+let visible=0;
+
+items.forEach(item=>{
+
+let ok=
+(category==='all'||item.dataset.category===category)&&
+item.dataset.label.toLowerCase().includes(term);
+
+item.hidden=!ok;
+
+if(ok)visible++;
+
+});
+
+document.getElementById('empty').hidden=visible>0;
+
+}
+
+search.addEventListener('input',filter);
+
+catButtons.forEach(b=>{
+
+b.addEventListener('click',()=>{
+
+category=b.dataset.category;
+
+catButtons.forEach(x=>{
+x.classList.toggle('active',x===b);
+});
+
+filter();
+
+});
+
+});
+
+document.getElementById('register-form').addEventListener('submit',e=>{
+
+e.preventDefault();
+
+document.getElementById('register-error').textContent=
+'Esta interface ainda precisa ser conectada ao Supabase Auth para cadastrar contas reais.';
+
+});
+
+document.getElementById('login-form').addEventListener('submit',e=>{
+
+e.preventDefault();
+
+document.getElementById('login-error').textContent=
+'Esta interface ainda precisa ser conectada ao Supabase Auth para realizar login real.';
+
+});
+
+</script>
+
+</body>
+</html>
